@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/layout_toolbar"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/img_news"
+                android:layout_width="wrap_content"
+                android:layout_height="250dp"
+                android:scaleType="centerCrop"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:src="@drawable/pink" />
+
+            <TextView
+                android:id="@+id/txt_title_news"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="16dp"
+                android:text="Lorem Ipsum Dolor Sit Amet Uno Tres Quatro Balatro Alpha Beta Charlie Delta"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/img_news" />
+
+            <TextView
+                android:id="@+id/txt_content_news"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="1. Reusability (Penggunaan Kembali): Dengan memisahkan toolbar ke dalam layout terpisah, kita dapat dengan mudah menggunakannya kembali di berbagai activity atau fragment dalam aplikasi kita. Ini mengurangi duplikasi kode dan memungkinkan kita untuk memperbarui atau mengubah tampilan toolbar hanya pada satu tempat, dan perubahan tersebut akan berdampak pada semua tempat di mana layout_toolbar digunakan. Jika kita memasukkan toolbar secara langsung ke dalam activity_main.xml, kita harus mengulangi kode toolbar di setiap activity atau fragment yang memerlukannya, yang bisa menyebabkan redundansi dan kesulitan dalam mengelola perubahan di masa depan. 2. Pemisahan Tanggung Jawab (Separation of Concerns): Pemisahan layout_toolbar.xml dari activity_main.xml memisahkan tanggung jawab antara tampilan keseluruhan activity dan bagian khusus yaitu toolbar. Ini adalah praktik yang baik dalam pengembangan perangkat lunak karena memungkinkan kita untuk lebih fokus pada tata letak keseluruhan dan keperluan khusus dari masing-masing bagian. Dengan menggunakan linear layout pada layout_toolbar.xml, kita dapat dengan mudah mendefinisikan tampilan toolbar yang sederhana tanpa harus khawatir tentang tata letak keseluruhan activity. 3. Mempermudah Pemeliharaan: Ketika ada kebutuhan untuk mengubah tampilan toolbar, kita dapat dengan mudah melakukannya di file layout_toolbar.xml saja. Perubahan tersebut akan berdampak pada semua activity atau fragment yang menggunakan layout_toolbar. Ini mengurangi risiko kesalahan manusia karena tidak perlu memodifikasi kode toolbar di banyak tempat. Meskipun materi pada modul ini constraint layout, namun penggunaan linear layout pada layout_toolbar.xml cocok untuk tampilan toolbar yang sederhana, karena linear layout adalah salah satu jenis tata letak paling sederhana yang tersedia di Android."
+                app:layout_constraintEnd_toEndOf="@+id/txt_title_news"
+                app:layout_constraintStart_toStartOf="@+id/txt_title_news"
+                app:layout_constraintTop_toBottomOf="@+id/txt_title_news" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.5" />
+            <Button
+                android:id="@+id/btn_next"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:text="Selanjutnya"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@+id/txt_title_news"
+                app:layout_constraintStart_toStartOf="@+id/guideline2"
+                app:layout_constraintTop_toBottomOf="@id/txt_content_news" />
+            <Button
+                android:id="@+id/btn_prev"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
+                android:text="Sebelumnya"
+                app:layout_constraintBottom_toBottomOf="@+id/btn_next"
+                app:layout_constraintEnd_toStartOf="@+id/guideline2"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txt_content_news" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+
+
+
+
+
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
